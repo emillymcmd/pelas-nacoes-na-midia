@@ -1,18 +1,8 @@
-# Pelas Nações na Mídia
-
-Portal estático com Cloudflare Pages Functions. Envie os arquivos à raiz do repositório. Framework None, comando de build vazio, saída `.`. Use integração Git (não upload direto de ZIP no painel Pages, que não compila Functions).
-
-## Publicação de conteúdo
-- Intensivo: preserva o endereço existente que reúne as duas partes; não foram fornecidos links separados.
-- Sessions: acrescente objetos `{title: 'Session 01', url: 'https://...'}` à lista em `assets/sessions.js`.
-- Central: mantém os dois links Notion existentes.
-- Diretoria: rota independente `/diretoria/`, protegida por validação de JWT Cloudflare Access. Não há consultorias publicadas.
-
-## Ativar acesso reservado
-1. No Cloudflare Zero Trust, crie aplicação Access para o domínio publicado e caminho `/diretoria*`. Configure política Allow somente para os e-mails autorizados da direção, sem Bypass.
-2. Nas configurações Pages, adicione variáveis `ACCESS_TEAM_DOMAIN` (ex.: equipe.cloudflareaccess.com, sem https) e `ACCESS_AUD` (Application Audience da aplicação Access). Configure produção e ambientes de preview conforme necessário.
-3. Faça novo deploy e teste acesso autorizado e não autorizado, inclusive pelo domínio pages.dev e previews. A Function rejeita tokens ausentes, inválidos ou de outra aplicação e retorna 503 quando não configurada.
-4. Não coloque conteúdo confidencial no repositório público, nem no código da Function. Para publicar consultorias, use armazenamento privado com autorização no servidor ou links com controle de acesso próprio. A rota está preparada, mas ainda não contém integração com armazenamento privado.
-
-## Limitações
-Links externos preservados do pacote original; não foram fornecidos endereços das sessões adicionais ou consultorias. A configuração Cloudflare Access e o teste em produção dependem do administrador da conta Cloudflare.
+# Pelas Nações na Mídia — Portal central
+Este portal usa o projeto Supabase Corporate Intensive (iawxtczkjkpxlaiplkzy). Os usuários e dados originais são preservados. A autenticação é por e-mail e senha existentes; para navegar às formações, habilite novas abas. O acesso automático troca um token de uso único por sessão própria no domínio da formação, usando postMessage com origem e janela exatas. Nenhum token de sessão é colocado na URL.
+## Conteúdo e administração
+O painel /diretoria/ usa RLS de portal_members e portal_resources. Somente proprietários e administradores autorizados consultam e alteram conteúdos reservados. Novas sessões, consultorias, materiais e documentos são cadastrados pelo painel. Documentos de até 20 MB permanecem no bucket privado pn-portal-private; links externos só são confidenciais se o destino também restringir o acesso. As duas partes do Intensive permanecem no ambiente original. Não existe link de Consultation fornecido: o acervo começa vazio.
+## Operação
+Os proprietários existentes foram preservados. Administradores podem autorizar e revogar membros; proprietários podem conceder administração do portal. Contas novas aguardam autorização. Os papéis administrativos históricos das formações permanecem preservados separadamente. O convite por e-mail requer as configurações de entrega e redirecionamento do Supabase. Recuperação usa a página existente do Intensive. Não inclua chaves secretas ou arquivos reservados no repositório.
+## Implantação
+Cloudflare Pages conectado à branch main, Framework None, build vazio, saída .; antigo fluxo Cloudflare Access substituído pelo Supabase e políticas RLS. A função pn-portal-access está no projeto Supabase, código em docs/portal-access.ts. A documentação SQL registra as migrações aplicadas; não reexecute em produção. O código HTML público das formações originais não é confidencial; os dados, respostas, progresso e materiais reservados são protegidos no banco. Se for necessário proteger integralmente os arquivos estáticos, migre a publicação para hospedagem privada com autorização no servidor.
