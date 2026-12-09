@@ -1,11 +1,12 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2.57.0";
-const PORTAL="https://pelas-nacoes-na-midia.pages.dev";
+const PORTALS=new Set(["https://pelas-nacoes-na-midia.pages.dev","https://criancacidada-pelas-nacoes-na-midia.pages.dev"]);
 const TARGETS={intensive:"https://corporateintensive.pages.dev",sessions:"https://pelas-nacoes.pages.dev"};
-const headers={"Access-Control-Allow-Origin":PORTAL,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin","Cache-Control":"no-store","Content-Type":"application/json"};
-const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers});
+const baseHeaders={"Access-Control-Allow-Origin":"null","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin","Cache-Control":"no-store","Content-Type":"application/json"};
 Deno.serve(async(req)=>{
- if(req.headers.get("origin")!==PORTAL)return reply({error:"Origem não autorizada."},403);
+ const origin=req.headers.get("origin")||"";const headers={...baseHeaders,"Access-Control-Allow-Origin":PORTALS.has(origin)?origin:"null"};
+ const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers});
+ if(!PORTALS.has(origin))return reply({error:"Origem não autorizada."},403);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(req.method!=="POST")return reply({error:"Método não permitido."},405);
  try{
@@ -36,7 +37,7 @@ Deno.serve(async(req)=>{
  if(body.action==="invite"){
    const email=String(body.email||"").trim().toLowerCase();
    if(email.length>254||!/^\S+@\S+\.\S+$/.test(email))return reply({error:"Informe um e-mail válido."},400);
-   const {data,error}=await svc.auth.admin.inviteUserByEmail(email,{redirectTo:PORTAL+"/"});
+   const {data,error}=await svc.auth.admin.inviteUserByEmail(email,{redirectTo:"https://corporateintensive.pages.dev/reset.html"});
    if(error||!data.user)return reply({error:"Não foi possível enviar o convite. Se a conta já existir, autorize-a na lista."},400);
    const {error:memberError}=await client.from("portal_members").insert({user_id:data.user.id,role:"member",active:true,display_name:String(body.name||"").slice(0,160),unit:String(body.unit||"").slice(0,160)});
    if(memberError)return reply({error:"Convite enviado. Autorize a nova conta na lista de usuários."},409);
