@@ -333,6 +333,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(max-width:600px){.mission-map-section{padding:70px 0 76px}.mission-map-heading{margin-bottom:30px}.mission-map-layout{gap:20px}.mission-map-directory{display:block}.map-directory-tabs{margin:16px 0 10px}.map-directory-list{max-height:230px}.map-directory-selected{margin-top:16px}.map-directory-note{margin-top:12px}.map-plate-top,.map-plate-bottom{padding:12px 13px}.map-plate-indicator{font-size:8px}.map-plate-bottom{font-size:8px}.map-pin-label{display:none}}
 @media(prefers-reduced-motion:reduce){.map-pin,.map-pin.appeared{opacity:1;transform:none;transition:none}.map-pin.selected .map-pin-halo{animation:none}}
 
+
+/* Rotas simbólicas pontilhadas: pins seguem coordenadas geográficas reais. */
+.mission-route-line{fill:none;stroke:#ad9262;stroke-width:1.35;stroke-dasharray:2 7;stroke-linecap:round;opacity:.54;vector-effect:non-scaling-stroke;transition:opacity .3s ease,stroke .3s ease}
+.mission-route-line.is-highlighted{stroke:#8c774b;stroke-width:1.8;opacity:.88}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .mission-route-line{stroke-dasharray:3 8;animation:mission-route-flow 16s linear infinite}
+}
+@keyframes mission-route-flow{to{stroke-dashoffset:-88}}
+@media(prefers-reduced-motion:reduce){.mission-route-line{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -537,6 +547,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   const project=(lat,lon)=>({x:20+(lon+180)*960/360,y:18+(85-lat)*460/160});
   let active='campo-bom',filter='all',visible=false;
   const pinNodes=new Map();
+  // Conexões simbólicas da Matriz com algumas frentes. Extremidades usam
+  // as mesmas coordenadas dos pins; curvas são somente recurso editorial.
+  const routeLayer=document.getElementById('mission-map-routes');
+  const missionRoutes=[
+    ['campo-bom','riachao'],
+    ['campo-bom','rio'],
+    ['campo-bom','paraguai'],
+    ['campo-bom','chimoio'],
+    ['campo-bom','india']
+  ];
+  const routeNodes=[];
+  if(routeLayer){
+    const byId=new Map(units.map(u=>[u.id,u]));
+    missionRoutes.forEach(([fromId,toId])=>{
+      const from=byId.get(fromId),to=byId.get(toId);
+      if(!from||!to)return;
+      const p1=project(from.lat,from.lon),p2=project(to.lat,to.lon);
+      const span=p2.x-p1.x,dist=Math.hypot(span,p2.y-p1.y);
+      // Arcos moderados; nenhum deslocamento nas posições efetivas das unidades.
+      const bend=Math.min(72,Math.max(14,dist*.17));
+      const mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2-bend;
+      const path=make('path',{d:`M${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,class:'mission-route-line','data-to':toId,'aria-hidden':'true'});
+      routeLayer.append(path);routeNodes.push(path);
+    });
+  }
+
   // A malha cartográfica (Natural Earth 1:110m) e os pins usam a mesma projeção equiretangular.
   function make(tag,attrs){const n=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,String(v)));return n}
   units.forEach((u,i)=>{
@@ -567,6 +603,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const u=units.find(x=>x.id===id);if(!u)return;
     active=id;
     for(const [k,node] of pinNodes)node.classList.toggle('selected',k===id);
+    routeNodes.forEach(path=>path.classList.toggle('is-highlighted',path.dataset.to===id||(id==='campo-bom')));
     detail.replaceChildren();
     const over=document.createElement('span');over.className='overline';over.textContent='Localidade selecionada';
     const title=document.createElement('strong');title.textContent=u.name;
