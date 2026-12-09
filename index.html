@@ -343,6 +343,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @keyframes mission-route-flow{to{stroke-dashoffset:-88}}
 @media(prefers-reduced-motion:reduce){.mission-route-line{animation:none!important}}
 
+
+/* Situação territorial visualmente distinguida: futura e aguardando confirmação */
+.map-pin--future .map-pin-halo{fill:rgba(175,144,91,.14);stroke:#a78b57;stroke-width:1.6;stroke-dasharray:3 3}
+.map-future-mountain{fill:#a88b58;stroke:#fcf8e9;stroke-width:.85;stroke-linejoin:round}
+.map-future-spark{fill:#d7b36a;stroke:#fff9e9;stroke-width:.9}
+.map-pin--pending .map-pin-halo{stroke:#a8a194;stroke-dasharray:2 3;fill:rgba(150,145,130,.10)}
+.map-pin--pending .map-pin-core{fill:#aaa59b}
+.map-pin--consultation .map-pin-halo{stroke:#aa9367}
+.map-pin--future.selected .map-pin-halo{stroke:#8f764d;stroke-dasharray:3 3}
+.map-unit-state{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#947b4b;margin-top:5px}
+.map-directory-list button span{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -421,14 +433,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="mission-map-heading">
    <div class="overline">A presença da Missão</div>
    <h2 id="mission-map-title">Onde a Missão <em>alcança.</em></h2>
-   <p>Uma representação das unidades vinculadas à formação Pelas Nações. Selecione os pontos no mapa para conhecer cada localidade.</p>
+   <p>Mapa das localidades registradas na apresentação de 2026 e na Consultation 02, incluindo uma futura unidade no Nepal. Selecione um ponto para consultar sua identificação e situação.</p>
   </div>
   <div class="mission-map-layout">
    <div class="mission-map-plate">
     <div class="map-plate-top"><span class="overline">Brasil &amp; além das fronteiras</span><span class="map-plate-indicator" aria-hidden="true"><i></i> Unidades da formação</span></div>
     <svg id="mission-map-svg" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-svg-title map-svg-desc">
       <title id="map-svg-title">Mapa animado de presença do Projeto Criança Cidadã</title>
-      <desc id="map-svg-desc">Mapa mundial vetorial ilustrativo, com pontos interativos no Brasil, no Paraguai, em Moçambique e na Índia. A lista ao lado oferece navegação acessível para cada localidade.</desc>
+      <desc id="map-svg-desc">Mapa mundial vetorial com 16 localidades: 14 documentadas na apresentação institucional, Coronel Oviedo informado na consultoria e Pokhara no Nepal como unidade futura. Palestina e Teresina permanecem com situação operacional a confirmar.</desc>
       <defs>
        <linearGradient id="mission-landfill" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#d8ceb5" stop-opacity=".8"/><stop offset="1" stop-color="#dedaca" stop-opacity=".56"/></linearGradient>
        <linearGradient id="mission-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f1e8"/><stop offset="1" stop-color="#eaece7"/></linearGradient>
@@ -451,11 +463,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="map-plate-bottom"><span>Mapa editorial vetorial</span><span>Pins com localização aproximada</span></div>
    </div>
    <div class="mission-map-directory">
-    <div class="map-directory-intro"><span class="overline">Unidades participantes</span><strong>12 <em>localidades</em></strong><p>Selecione uma unidade para destacar sua posição no mapa.</p></div>
+    <div class="map-directory-intro"><span class="overline">Unidades participantes</span><strong>16 <em>localidades</em></strong><p>Selecione uma unidade para destacar sua posição no mapa.</p></div>
     <div class="map-directory-tabs" role="group" aria-label="Filtrar unidades"><button class="is-active" type="button" data-map-filter="all" aria-pressed="true">Todas</button><button type="button" data-map-filter="br" aria-pressed="false">Brasil</button><button type="button" data-map-filter="intl" aria-pressed="false">Exterior</button></div>
     <div class="map-directory-list" id="mission-map-list" aria-live="polite"></div>
     <div class="map-directory-selected" id="mission-map-detail" role="status" aria-live="polite"><span class="overline">Localidade selecionada</span><strong>Campo Bom · Matriz</strong><span>Rio Grande do Sul, Brasil</span></div>
-    <p class="map-directory-note">O contorno dos continentes segue a cartografia Natural Earth. Os pins são georreferenciados: Índia e Paraguai indicam referências nacionais; Riachão depende de confirmação regional; o pin de São Joaquim representa provisoriamente Vitória da Conquista (BA), com indicação visual separada para evitar a sobreposição dos dois registros. A posição precisa do bairro está pendente.</p>
+    <p class="map-directory-note">14 localidades na apresentação de 2026, Coronel Oviedo informado na Consultation 02 e Pokhara (Nepal) como futura unidade. Palestina e Teresina aguardam confirmação operacional. Pins em centros municipais não substituem endereços precisos.</p>
    </div>
   </div>
  </div>
@@ -531,18 +543,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   const ns='http://www.w3.org/2000/svg';
   // Coordinates refer to city centers; country-wide and still-unconfirmed localities are indicative.
   const units=[
-    {id:'campo-bom',name:'Campo Bom · Matriz',region:'Rio Grande do Sul, Brasil',lat:-29.679,lon:-51.059,zone:'br'},
-    {id:'ivoti',name:'Ivoti',region:'Rio Grande do Sul, Brasil',lat:-29.594,lon:-51.161,zone:'br'},
-    {id:'novo-hamburgo',name:'Novo Hamburgo',region:'Rio Grande do Sul, Brasil',lat:-29.687,lon:-51.133,zone:'br'},
-    {id:'rio',name:'Rio de Janeiro',region:'Rio de Janeiro, Brasil',lat:-22.907,lon:-43.173,zone:'br'},
-    {id:'barretos',name:'Barretos',region:'São Paulo, Brasil',lat:-20.557,lon:-48.568,zone:'br'},
-    {id:'panambi',name:'Panambi',region:'Rio Grande do Sul, Brasil',lat:-28.291,lon:-53.501,zone:'br'},
-    {id:'riachao',name:'Riachão',region:'Paraíba, Brasil · município a confirmar',lat:-6.54,lon:-35.66,zone:'br'},
-    {id:'india',name:'Índia',region:'Ponto de referência nacional · cidade da unidade a confirmar',lat:22.5,lon:78.9,zone:'intl'},
-    {id:'chimoio',name:'Chimoio · África',region:'Moçambique',lat:-19.12,lon:33.48,zone:'intl'},
-    {id:'sao-joaquim',name:'São Joaquim · bairro',region:'Vitória da Conquista, Bahia, Brasil · posição exata do bairro a confirmar',lat:-14.864,lon:-40.844,zone:'br'},
-    {id:'vitoria',name:'Vitória da Conquista',region:'Bahia, Brasil',lat:-14.864,lon:-40.844,zone:'br'},
-    {id:'paraguai',name:'Paraguai',region:'Ponto de referência nacional · cidade da unidade a confirmar',lat:-23.45,lon:-58.44,zone:'intl'}
+    {id:'campo-bom',name:'Campo Bom · Matriz',region:'Campo Bom, Rio Grande do Sul, Brasil',lat:-29.679,lon:-51.059,zone:'br',status:'documented'},
+    {id:'novo-hamburgo',name:'Novo Hamburgo',region:'Novo Hamburgo, Rio Grande do Sul, Brasil',lat:-29.687,lon:-51.133,zone:'br',status:'documented'},
+    {id:'ivoti',name:'Ivoti',region:'Ivoti, Rio Grande do Sul, Brasil',lat:-29.594,lon:-51.161,zone:'br',status:'documented'},
+    {id:'panambi',name:'Panambi',region:'Panambi, Rio Grande do Sul, Brasil',lat:-28.291,lon:-53.501,zone:'br',status:'documented'},
+    {id:'barretos',name:'Barretos',region:'Barretos, São Paulo, Brasil',lat:-20.557,lon:-48.568,zone:'br',status:'documented'},
+    {id:'rio',name:'Rio de Janeiro',region:'Rio de Janeiro, Rio de Janeiro, Brasil',lat:-22.907,lon:-43.173,zone:'br',status:'documented'},
+    {id:'vitoria',name:'Vitória da Conquista',region:'Vitória da Conquista, Bahia, Brasil',lat:-14.864,lon:-40.844,zone:'br',status:'documented'},
+    {id:'sao-joaquim',name:'São Joaquim · bairro',region:'São Joaquim, Vitória da Conquista, Bahia, Brasil · pin referenciado pelo centro municipal até confirmação do bairro',lat:-14.864,lon:-40.844,zone:'br',status:'documented'},
+    {id:'riachao',name:'Riachão',region:'Riachão, Paraíba, Brasil',lat:-6.54,lon:-35.66,zone:'br',status:'documented'},
+    {id:'palestina',name:'Palestina · AL',region:'Palestina, Alagoas, Brasil · situação operacional a confirmar',lat:-9.675,lon:-37.339,zone:'br',status:'pending'},
+    {id:'teresina',name:'Teresina · PI',region:'Teresina, Piauí, Brasil · situação operacional a confirmar',lat:-5.0919,lon:-42.8034,zone:'br',status:'pending'},
+    {id:'nova-delhi',name:'Nova Délhi',region:'Nova Délhi, Índia',lat:28.6139,lon:77.2090,zone:'intl',status:'documented'},
+    {id:'huambo',name:'Huambo · Angola',region:'Cangote, comuna de Tchipipa, província do Huambo, Angola · pin referenciado pela cidade de Huambo até georreferenciamento local',lat:-12.776,lon:15.739,zone:'intl',status:'documented'},
+    {id:'chimoio',name:'Chimoio · Moçambique',region:'Cabeça de Velho, Chimoio, Moçambique · pin referenciado pela cidade de Chimoio',lat:-19.12,lon:33.48,zone:'intl',status:'documented'},
+    {id:'coronel-oviedo',name:'Coronel Oviedo',region:'Coronel Oviedo, departamento de Caaguazú, Paraguai · informada na Consultation 02',lat:-25.44613,lon:-56.43928,zone:'intl',status:'consultation'},
+    {id:'pokhara',name:'Pokhara · Nepal',region:'Pokhara, Gandaki, Nepal · unidade futura, ainda não inaugurada',lat:28.19936,lon:83.99581,zone:'intl',status:'future'}
   ];
   const project=(lat,lon)=>({x:20+(lon+180)*960/360,y:18+(85-lat)*460/160});
   let active='campo-bom',filter='all',visible=false;
@@ -553,9 +569,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   const missionRoutes=[
     ['campo-bom','riachao'],
     ['campo-bom','rio'],
-    ['campo-bom','paraguai'],
+    ['campo-bom','coronel-oviedo'],
     ['campo-bom','chimoio'],
-    ['campo-bom','india']
+    ['campo-bom','nova-delhi'],
+    ['campo-bom','huambo'],
+    ['campo-bom','pokhara']
   ];
   const routeNodes=[];
   if(routeLayer){
@@ -581,10 +599,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const title=make('title');title.textContent=u.name+' · '+u.region;g.append(title);
     if(u.id==='sao-joaquim')g.append(make('path',{class:'map-pin-connector',d:'M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)}));
     
-    g.append(make('circle',{class:'map-pin-halo',cx:x,cy:y,r:8.5}));
-    g.append(make('circle',{class:'map-pin-core',cx:x,cy:y,r:3.9}));
-    if(['campo-bom','chimoio','india','paraguai'].includes(u.id)){
-       const label=make('text',{class:'map-pin-label',x:x+11,y:y-11});label.textContent=u.id==='campo-bom'?'Matriz':u.name;g.append(label);
+    g.classList.add('map-pin--'+u.status);
+    g.append(make('circle',{class:'map-pin-halo',cx:x,cy:y,r:u.status==='future'?11:8.5}));
+    if(u.status==='future'){
+      g.append(make('path',{class:'map-future-mountain',d:`M${x-7} ${y+4} L${x-2} ${y-5} L${x+1} ${y} L${x+4} ${y-7} L${x+8} ${y+4}Z`}));
+      g.append(make('circle',{class:'map-future-spark',cx:x+9,cy:y-9,r:2}));
+    }else{
+      g.append(make('circle',{class:'map-pin-core',cx:x,cy:y,r:3.9}));
+    }
+    if(['campo-bom','chimoio','nova-delhi','coronel-oviedo','pokhara','huambo'].includes(u.id)){
+       const label=make('text',{class:'map-pin-label',x:x+11,y:y-11});label.textContent=u.id==='campo-bom'?'Matriz':u.id==='pokhara'?'Pokhara · futura':u.name;g.append(label);
     }
     const activate=()=>select(u.id);
     g.addEventListener('click',activate);
@@ -596,7 +620,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     units.filter(u=>filter==='all'||u.zone===filter).forEach(u=>{
       const b=document.createElement('button');b.type='button';b.className=u.id===active?'is-selected':'';
       const n=document.createElement('strong');n.textContent=u.name;
-      const side=document.createElement('span');side.textContent=u.zone==='br'?'BR':'EXTERIOR';
+      const side=document.createElement('span');side.textContent=u.status==='future'?'FUTURA':u.status==='pending'?'A CONFIRMAR':u.zone==='br'?'BR':'EXTERIOR';
       b.append(n,side);b.addEventListener('click',()=>select(u.id));list.append(b);
     });
   }
@@ -608,7 +632,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     detail.replaceChildren();
     const over=document.createElement('span');over.className='overline';over.textContent='Localidade selecionada';
     const title=document.createElement('strong');title.textContent=u.name;
-    const region=document.createElement('span');region.textContent=u.region;detail.append(over,title,region);populate();
+    const region=document.createElement('span');region.textContent=u.region;
+    const state=document.createElement('span');state.className='map-unit-state';state.textContent=u.status==='future'?'Implantação futura':u.status==='pending'?'Situação operacional não confirmada':u.status==='consultation'?'Localidade informada na Consultation 02':'Localidade documentada na apresentação de 2026';
+    detail.append(over,title,region,state);populate();
   }
   document.querySelectorAll('[data-map-filter]').forEach(b=>b.addEventListener('click',()=>{
     filter=b.dataset.mapFilter;
