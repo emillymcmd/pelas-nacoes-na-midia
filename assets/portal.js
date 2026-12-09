@@ -74,7 +74,7 @@ function renderMembers(){
  for(const [label,control] of [['Permissão',roleSelect],['Acesso',active],['Nome',name],['Unidade',unit]]){const l=el('label','',label);l.append(control);controls.append(l);}box.append(controls);
  const b=el('button','module-link',m?'Salvar permissões':'Autorizar conta');b.type='button';b.onclick=async()=>{b.disabled=true;try{const v={role:roleSelect.value,active:active.value==='true',unit:unit.value,display_name:name.value};const result=m?await client.from('portal_members').update(v).eq('user_id',u.id).select('user_id').single():await client.from('portal_members').insert({...v,user_id:u.id}).select('user_id').single();if(result.error)throw result.error;await loadMembers();status('members-message','Permissões atualizadas.');}catch{status('members-message','Não foi possível atualizar essa conta.');}finally{b.disabled=false;}};box.append(b);root.append(box);}
 }
-function clearPrivate(){resources=[];memberRows=[];for(const id of ['intensive-list','session-list','material-list','consultation-list','reserved-list','manage-resources','member-list'])$(id)?.replaceChildren();show('acervo',false);show('admin-area',false);show('account',false);show('view-library',false);show('access-denied',false);document.querySelectorAll('[data-admin]').forEach(e=>e.hidden=true);}
+function clearPrivate(){document.querySelectorAll('[data-library-nav]').forEach(e=>e.hidden=true);if($('portal-nav')){$('portal-nav').href='#portal-login';status('portal-nav-label','Entrar no portal');}resources=[];memberRows=[];for(const id of ['intensive-list','session-list','material-list','consultation-list','reserved-list','manage-resources','member-list'])$(id)?.replaceChildren();show('acervo',false);show('admin-area',false);show('account',false);show('view-library',false);show('access-denied',false);document.querySelectorAll('[data-admin]').forEach(e=>e.hidden=true);}
 async function refresh(){
  const seq=++refreshSeq;clearPrivate();role=null;show('portal-login',true);status('login-message','Verificando acesso…');
  try{const {data:{session}}=await client.auth.getSession();if(seq!==refreshSeq)return;if(!session){status('login-message','');return;}
@@ -83,7 +83,7 @@ async function refresh(){
  if(!r){status('login-message','Seu cadastro aguarda autorização da diretoria.');show('account',true);status('account-name',user.email);return;}
  role=r;show('portal-login',false);show('account',true);status('account-name',user.email+' · '+(isAdmin()?'Diretoria':'Membro'));document.querySelectorAll('[data-admin]').forEach(e=>e.hidden=!isAdmin());
  if(isDirectory&&!isAdmin()){show('access-denied',true);return;}
- await loadResources();if(seq!==refreshSeq)return;if(isDirectory){show('admin-area',true);await loadMembers();}else{show('acervo',true);show('view-library',true);}
+ await loadResources();if(seq!==refreshSeq)return;if(isDirectory){show('admin-area',true);await loadMembers();}else{show('acervo',true);show('view-library',true);document.querySelectorAll('[data-library-nav]').forEach(e=>e.hidden=false);if($('portal-nav')){$('portal-nav').href='#acervo';status('portal-nav-label','Explorar acervo');}}
  }catch{clearPrivate();show('portal-login',true);status('login-message','Não foi possível consultar seu acesso. Verifique a conexão e tente novamente.');}
 }
 async function start(){
