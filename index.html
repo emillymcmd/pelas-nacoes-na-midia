@@ -284,6 +284,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @keyframes portal-camera-flare{0%,39%,48%,100%{opacity:0}42%{opacity:.62}45%{opacity:.13}}
 @media(prefers-reduced-motion:reduce){.camera-people,.camera-shutter-light,.camera-lens-flare,.camera-lens-star{animation:none!important;opacity:0!important}}
 
+
+/* Estrela institucional alinhada ao emblema principal */
+.brand-mark{color:#b39568}
+.brand-mark .brand-compass-star{width:22px;height:22px;display:block;filter:drop-shadow(0 0 1.5px rgba(179,149,104,.2))}
+@media(hover:hover) and (pointer:fine){.brand:hover .brand-compass-star{filter:drop-shadow(0 0 5px rgba(201,171,121,.56));transition:filter .35s ease}}
+/* Cartografia editorial vetorial Pelas Nações */
+.mission-map-section{padding:108px 0 112px;background:linear-gradient(180deg,#f4efe5 0%,#f1eee5 55%,#f7f3ea 100%);border-top:1px solid #dbd2c1;border-bottom:1px solid #dbd2c1}
+.mission-map-heading{text-align:center;margin:0 auto 54px;max-width:730px}
+.mission-map-heading h2{font:400 clamp(48px,6vw,80px)/1.03 var(--serif);letter-spacing:-.055em;color:var(--forest);margin:13px 0 16px}
+.mission-map-heading p{font-size:14px;line-height:1.85;color:var(--muted);margin:0 auto;max-width:600px}
+.mission-map-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.7fr);gap:28px;align-items:stretch}
+.mission-map-plate{background:#f0efe7;border:1px solid #d7ceb9;box-shadow:0 18px 54px rgba(60,68,49,.055);display:flex;flex-direction:column;overflow:hidden}
+.map-plate-top,.map-plate-bottom{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:17px 23px;color:#7d7b67}
+.map-plate-top{border-bottom:1px solid #ded8c7}
+.map-plate-bottom{border-top:1px solid #ded8c7;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.map-plate-indicator{font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.map-plate-indicator i{display:inline-block;width:6px;height:6px;background:#ac905d;border-radius:50%;margin-right:7px}
+#mission-map-svg{width:100%;height:auto;display:block;overflow:visible;background:#edece5}
+.map-lands path{stroke-linejoin:round}
+.map-pin{cursor:pointer;outline:none;opacity:0;transform:scale(.45);transform-box:fill-box;transform-origin:center;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.25,1)}
+.map-pin.appeared{opacity:1;transform:scale(1)}
+.map-pin:focus-visible .map-pin-halo{stroke-width:3;stroke:#4b5b43}
+.map-pin-halo{fill:rgba(198,169,106,.16);stroke:#b79965;stroke-width:1.1;transition:r .25s ease,fill .25s ease}
+.map-pin-core{fill:#7c805f;stroke:#fcf6e8;stroke-width:1.6}
+.map-pin.selected .map-pin-halo,.map-pin:hover .map-pin-halo{fill:rgba(198,169,106,.36);stroke-width:2}
+.map-pin.selected .map-pin-core,.map-pin:hover .map-pin-core{fill:#a27e43}
+.map-pin.selected .map-pin-halo{animation:map-pin-breathe 2.6s ease-in-out infinite}
+.map-pin-label{font:600 11px var(--sans);fill:#455041;paint-order:stroke;stroke:#f1efe6;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map-pin-connector{stroke:#ad986e;stroke-width:.8;stroke-dasharray:2 2;fill:none;pointer-events:none}
+.map-directory-intro{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.map-directory-intro strong{display:block;font:400 58px/1.1 var(--serif);color:var(--forest);margin:12px 0}
+.map-directory-intro strong em{font:italic 28px var(--serif)}
+.map-directory-intro p{font-size:13px;color:var(--muted);margin:0}
+.map-directory-tabs{display:flex;gap:6px;margin:18px 0 12px}
+.map-directory-tabs button{border:1px solid #c8c0ab;background:transparent;color:var(--forest);padding:7px 13px;font:600 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;cursor:pointer}
+.map-directory-tabs button.is-active{background:#59624c;color:#fffaf0;border-color:#59624c}
+.map-directory-list{display:grid;gap:0;max-height:355px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c4b899 transparent}
+.map-directory-list button{border:0;border-bottom:1px solid #ddd5c5;width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;padding:11px 5px;background:transparent;cursor:pointer;color:var(--forest);font:600 12px var(--sans)}
+.map-directory-list button span{color:#888575;font-size:10px;letter-spacing:.04em;font-weight:400}
+.map-directory-list button:hover,.map-directory-list button.is-selected{background:rgba(210,203,181,.24);padding-left:10px}
+.map-directory-selected{display:grid;gap:3px;min-height:98px;margin-top:22px;padding:17px 20px;border:1px solid #d9d0bc;background:rgba(255,255,255,.37)}
+.map-directory-selected strong{font:400 27px var(--serif);color:var(--forest);line-height:1.2}
+.map-directory-selected>span:last-child{font-size:12px;color:#7f7c6d}
+.map-directory-note{font-size:10px;color:#888778;line-height:1.65;margin:14px 0 0}
+@keyframes map-pin-breathe{0%,100%{fill:rgba(198,169,106,.22)}50%{fill:rgba(198,169,106,.48)}}
+@media(max-width:1000px){.mission-map-layout{grid-template-columns:1fr}.mission-map-directory{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}.map-directory-intro{grid-column:1/-1}.map-directory-tabs{margin:0;align-self:start}.map-directory-list{grid-column:1;grid-row:3/5}.map-directory-selected{grid-column:2;grid-row:3;margin:0}.map-directory-note{grid-column:2;grid-row:4;margin:0}}
+@media(max-width:600px){.mission-map-section{padding:70px 0 76px}.mission-map-heading{margin-bottom:30px}.mission-map-layout{gap:20px}.mission-map-directory{display:block}.map-directory-tabs{margin:16px 0 10px}.map-directory-list{max-height:230px}.map-directory-selected{margin-top:16px}.map-directory-note{margin-top:12px}.map-plate-top,.map-plate-bottom{padding:12px 13px}.map-plate-indicator{font-size:8px}.map-plate-bottom{font-size:8px}.map-pin-label{display:none}}
+@media(prefers-reduced-motion:reduce){.map-pin,.map-pin.appeared{opacity:1;transform:none;transition:none}.map-pin.selected .map-pin-halo{animation:none}}
+
 </style>
 </head>
 <body>
@@ -292,7 +341,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <div class="wrap masthead-inner">
 <a aria-label="Voltar ao início" class="brand" href="#inicio">
 <span aria-hidden="true" class="brand-mark">
-<svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 32 32"><path d="M16 3v26M6 13c5 0 7-4 10-10 3 6 5 10 10 10-5 0-7 3-10 10-3-7-5-10-10-10Z"></path></svg>
+<svg class="brand-compass-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M50 5 58 38 95 50 58 62 50 95 42 62 5 50 42 38Z" fill="#c9ab79" fill-opacity=".72" stroke="#b39568" stroke-width="1.5"/><path d="M50 5V95M5 50H95M50 21 57 43 79 50 57 57 50 79 43 57 21 50 43 43Z" stroke="#fff8e9" stroke-width="1.7"/><path d="M50 5 58 38 95 50 58 62 50 95 42 62 5 50 42 38Z" stroke="#977c56" stroke-opacity=".55" stroke-width=".8"/></svg>
 </span>
 <span>
 <span class="brand-title">Criança Cidadã</span>
@@ -357,6 +406,68 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </div>
 </section>
 
+<section class="mission-map-section" id="presenca" aria-labelledby="mission-map-title">
+ <div class="wrap">
+  <div class="mission-map-heading">
+   <div class="overline">A presença da Missão</div>
+   <h2 id="mission-map-title">Onde a Missão <em>alcança.</em></h2>
+   <p>Uma representação das unidades vinculadas à formação Pelas Nações. Selecione os pontos no mapa para conhecer cada localidade.</p>
+  </div>
+  <div class="mission-map-layout">
+   <div class="mission-map-plate">
+    <div class="map-plate-top"><span class="overline">Brasil &amp; além das fronteiras</span><span class="map-plate-indicator" aria-hidden="true"><i></i> Unidades da formação</span></div>
+    <svg id="mission-map-svg" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-svg-title map-svg-desc">
+      <title id="map-svg-title">Mapa animado de presença do Projeto Criança Cidadã</title>
+      <desc id="map-svg-desc">Mapa mundial vetorial ilustrativo, com pontos interativos no Brasil, no Paraguai, em Moçambique e na Índia. A lista ao lado oferece navegação acessível para cada localidade.</desc>
+      <defs>
+       <linearGradient id="mission-landfill" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#d8ceb5" stop-opacity=".8"/><stop offset="1" stop-color="#dedaca" stop-opacity=".56"/></linearGradient>
+       <linearGradient id="mission-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f1e8"/><stop offset="1" stop-color="#eaece7"/></linearGradient>
+      </defs>
+      <rect width="1000" height="520" fill="url(#mission-sea)"/>
+      <g class="map-grid" fill="none" stroke="#bbb8a8" stroke-width=".7" opacity=".4">
+       <path d="M20 110H980M20 205H980M20 300H980M20 395H980M180 18V490M340 18V490M500 18V490M660 18V490M820 18V490"/>
+       <path d="M20 260H980" stroke-dasharray="4 9"/>
+      </g>
+      <g class="map-lands" fill="url(#mission-landfill)" stroke="#b5b29c" stroke-width="1.1" stroke-linejoin="round" opacity=".94">
+       <path d="M99 92 137 73 166 82 192 61 224 67 249 91 283 89 305 104 321 124 307 146 287 150 280 169 250 177 236 190 222 197 218 224 200 232 184 210 175 198 158 197 141 184 123 181 113 160 92 150 78 132Z"/>
+       <path d="M255 190 269 200 275 218 285 223 289 244 299 254 307 264 301 274 285 266 276 249 267 235 259 222Z"/>
+       <path d="M302 249 324 252 346 267 360 285 390 287 408 301 414 328 402 344 394 363 382 387 371 408 366 436 354 457 345 469 334 448 333 426 321 401 315 379 306 359 309 339 296 316 291 292Z"/>
+       <path d="M218 57 241 34 272 38 283 56 268 78 241 79Z"/>
+       <path d="M453 118 472 112 483 105 496 109 507 121 524 119 535 127 546 124 561 112 578 109 591 116 606 113 614 126 630 122 644 111 678 112 696 106 711 113 727 101 757 102 771 111 793 112 813 123 837 122 857 141 873 154 869 176 858 185 839 189 827 205 808 205 792 198 773 199 758 190 747 203 736 203 720 194 704 205 690 197 674 204 658 196 647 210 625 217 604 201 581 207 565 196 548 197 534 182 512 180 494 166 479 169 466 156 448 149Z"/>
+       <path d="M486 214 512 209 532 218 545 237 559 250 565 276 549 292 544 312 531 339 520 363 513 386 502 403 490 383 477 357 471 336 463 321 470 302 461 277 470 255Z"/>
+       <path d="M564 256 582 254 595 266 604 287 596 295 585 278Z"/>
+       <path d="M692 211 710 221 731 245 734 271 723 287 705 275 693 255 686 233Z"/>
+       <path d="M744 270 754 272 772 284 784 300 776 311 765 298 753 291Z"/>
+       <path d="M786 354 810 346 831 355 859 350 888 368 893 392 878 409 855 412 839 425 811 422 790 404 779 378Z"/>
+       <path d="M927 407 938 400 944 418 937 438 927 428Z"/>
+       <path d="M569 348 574 362 569 382 564 394 559 378Z"/>
+       <path d="M421 106 434 110 441 123 432 136 422 127Z"/>
+      </g>
+      <g class="map-routes" fill="none" stroke="#b99d6c" stroke-width="1.25" stroke-dasharray="3 8" opacity=".62">
+       <path d="M360 342Q475 122 704 177"/>
+       <path d="M360 342Q430 194 588 317"/>
+       <path d="M360 342Q375 338 366 359"/>
+      </g>
+      <g id="mission-map-pins" aria-label="Localizações das unidades"></g>
+      <g class="map-flourish" fill="none" stroke="#bcaa85" opacity=".65">
+       <path d="M63 439v32M47 455h32M56 447l14 16M70 447l-14 16" stroke-width=".9"/>
+       <circle cx="63" cy="455" r="3"/>
+       <path d="M911 62v44M889 84h44M896 69l30 30M926 69l-30 30" stroke-width=".9"/>
+       <circle cx="911" cy="84" r="4"/>
+      </g>
+    </svg>
+    <div class="map-plate-bottom"><span>Mapa editorial vetorial</span><span>Pins com localização aproximada</span></div>
+   </div>
+   <div class="mission-map-directory">
+    <div class="map-directory-intro"><span class="overline">Unidades participantes</span><strong>12 <em>localidades</em></strong><p>Selecione uma unidade para destacar sua posição no mapa.</p></div>
+    <div class="map-directory-tabs" role="group" aria-label="Filtrar unidades"><button class="is-active" type="button" data-map-filter="all" aria-pressed="true">Todas</button><button type="button" data-map-filter="br" aria-pressed="false">Brasil</button><button type="button" data-map-filter="intl" aria-pressed="false">Exterior</button></div>
+    <div class="map-directory-list" id="mission-map-list" aria-live="polite"></div>
+    <div class="map-directory-selected" id="mission-map-detail" role="status" aria-live="polite"><span class="overline">Localidade selecionada</span><strong>Campo Bom · Matriz</strong><span>Rio Grande do Sul, Brasil</span></div>
+    <p class="map-directory-note">Os pins representam cidades ou referências territoriais. São Joaquim e as unidades identificadas apenas por país possuem localização indicativa, sujeita à confirmação pela direção.</p>
+   </div>
+  </div>
+ </div>
+</section>
 <section aria-labelledby="acervo-title" class="library wrap" id="acervo" hidden>
 <div class="section-head reveal">
 <div class="overline">Acervo principal</div>
@@ -418,6 +529,84 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </section>
 
 
+
+
+<script>
+(function(){
+  'use strict';
+  const svg=document.getElementById('mission-map-svg'),host=document.getElementById('mission-map-pins'),list=document.getElementById('mission-map-list'),detail=document.getElementById('mission-map-detail');
+  if(!svg||!host||!list||!detail)return;
+  const ns='http://www.w3.org/2000/svg';
+  // Coordinates refer to city centers; country-wide and still-unconfirmed localities are indicative.
+  const units=[
+    {id:'campo-bom',name:'Campo Bom · Matriz',region:'Rio Grande do Sul, Brasil',lat:-29.679,lon:-51.059,zone:'br',dx:-10,dy:-23},
+    {id:'ivoti',name:'Ivoti',region:'Rio Grande do Sul, Brasil',lat:-29.594,lon:-51.161,zone:'br',dx:14,dy:-20},
+    {id:'novo-hamburgo',name:'Novo Hamburgo',region:'Rio Grande do Sul, Brasil',lat:-29.687,lon:-51.133,zone:'br',dx:16,dy:0},
+    {id:'rio',name:'Rio de Janeiro',region:'Rio de Janeiro, Brasil',lat:-22.907,lon:-43.173,zone:'br',dx:17,dy:3},
+    {id:'barretos',name:'Barretos',region:'São Paulo, Brasil',lat:-20.557,lon:-48.568,zone:'br',dx:-12,dy:-11},
+    {id:'panambi',name:'Panambi',region:'Rio Grande do Sul, Brasil',lat:-28.291,lon:-53.501,zone:'br',dx:-24,dy:9},
+    {id:'riachao',name:'Riachão',region:'Paraíba, Brasil',lat:-6.54,lon:-35.66,zone:'br',dx:8,dy:-10},
+    {id:'india',name:'Índia',region:'Localidade da unidade a confirmar · Índia',lat:22.5,lon:78.9,zone:'intl',dx:0,dy:-9},
+    {id:'chimoio',name:'Chimoio · África',region:'Moçambique',lat:-19.12,lon:33.48,zone:'intl',dx:10,dy:-6},
+    {id:'sao-joaquim',name:'São Joaquim',region:'Estado a confirmar · posição provisória no sul do Brasil',lat:-28.3,lon:-49.95,zone:'br',dx:25,dy:21},
+    {id:'vitoria',name:'Vitória da Conquista',region:'Bahia, Brasil',lat:-14.864,lon:-40.844,zone:'br',dx:12,dy:12},
+    {id:'paraguai',name:'Paraguai',region:'Cidade a confirmar · Paraguai',lat:-23.45,lon:-58.44,zone:'intl',dx:-8,dy:0}
+  ];
+  const project=(lat,lon)=>({x:20+(lon+180)*960/360,y:18+(85-lat)*460/160});
+  let active='campo-bom',filter='all',visible=false;
+  const pinNodes=new Map();
+  function make(tag,attrs){const n=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,String(v)));return n}
+  units.forEach((u,i)=>{
+    const p=project(u.lat,u.lon),x=p.x+u.dx,y=p.y+u.dy;
+    const g=make('g',{class:'map-pin',role:'button',tabindex:'0','aria-label':u.name+' — '+u.region,'data-id':u.id});
+    const title=make('title');title.textContent=u.name+' · '+u.region;g.append(title);
+    if(u.dx||u.dy)g.append(make('path',{class:'map-pin-connector',d:'M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)}));
+    g.append(make('circle',{class:'map-pin-halo',cx:x,cy:y,r:8.5}));
+    g.append(make('circle',{class:'map-pin-core',cx:x,cy:y,r:3.9}));
+    if(['campo-bom','chimoio','india','paraguai'].includes(u.id)){
+       const label=make('text',{class:'map-pin-label',x:x+11,y:y-11});label.textContent=u.id==='campo-bom'?'Matriz':u.name;g.append(label);
+    }
+    const activate=()=>select(u.id);
+    g.addEventListener('click',activate);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+    host.append(g);pinNodes.set(u.id,g);
+  });
+  function populate(){
+    list.replaceChildren();
+    units.filter(u=>filter==='all'||u.zone===filter).forEach(u=>{
+      const b=document.createElement('button');b.type='button';b.className=u.id===active?'is-selected':'';
+      const n=document.createElement('strong');n.textContent=u.name;
+      const side=document.createElement('span');side.textContent=u.zone==='br'?'BR':'EXTERIOR';
+      b.append(n,side);b.addEventListener('click',()=>select(u.id));list.append(b);
+    });
+  }
+  function select(id){
+    const u=units.find(x=>x.id===id);if(!u)return;
+    active=id;
+    for(const [k,node] of pinNodes)node.classList.toggle('selected',k===id);
+    detail.replaceChildren();
+    const over=document.createElement('span');over.className='overline';over.textContent='Localidade selecionada';
+    const title=document.createElement('strong');title.textContent=u.name;
+    const region=document.createElement('span');region.textContent=u.region;detail.append(over,title,region);populate();
+  }
+  document.querySelectorAll('[data-map-filter]').forEach(b=>b.addEventListener('click',()=>{
+    filter=b.dataset.mapFilter;
+    document.querySelectorAll('[data-map-filter]').forEach(x=>{const on=x===b;x.classList.toggle('is-active',on);x.setAttribute('aria-pressed',String(on))});
+    populate();
+  }));
+  select(active);
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveal=()=>{
+    if(visible)return;visible=true;
+    [...pinNodes.values()].forEach((node,i)=>{
+      if(reduced)node.classList.add('appeared');
+      else setTimeout(()=>node.classList.add('appeared'),i*115);
+    });
+  };
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){reveal();observer.disconnect()}},{threshold:.2});observer.observe(svg)}
+  else reveal();
+})();
+</script>
 
 </main>
 <footer class="footer">
