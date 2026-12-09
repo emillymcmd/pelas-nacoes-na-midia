@@ -263,6 +263,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
  .hero-flag-animated,.hero-star-glow{animation:none!important;opacity:0!important}
 }
 
+
+/* Movimento suave da câmera ilustrada: personagens na tela e um único disparo.
+   As coordenadas correspondem ao arquivo original 1254 × 1254. */
+.hero-camera-motion{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.camera-person-one,.camera-person-two{transform-box:fill-box;transform-origin:center center}
+.camera-people{opacity:0;filter:blur(.65px)}
+.camera-shutter-light,.camera-lens-flare,.camera-lens-star{opacity:0}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero-artwork:hover .camera-people{opacity:.45}
+  .hero-artwork:hover .camera-person-one{animation:portal-person-sway-one 2.8s ease-in-out infinite}
+  .hero-artwork:hover .camera-person-two{animation:portal-person-sway-two 3.1s ease-in-out infinite}
+  .hero-artwork:hover .camera-shutter-light{animation:portal-camera-shutter 2.65s ease-out 1 both}
+  .hero-artwork:hover .camera-lens-flare{animation:portal-camera-flare 2.65s ease-out 1 both}
+  .hero-artwork:hover .camera-lens-star{animation:portal-camera-flare 2.65s ease-out 1 both}
+}
+@keyframes portal-person-sway-one{0%,100%{transform:translate(0,0) rotate(0deg)}30%{transform:translate(1.7px,-1.5px) rotate(-2deg)}70%{transform:translate(-1px,.5px) rotate(1deg)}}
+@keyframes portal-person-sway-two{0%,100%{transform:translate(0,0) rotate(0deg)}40%{transform:translate(-2px,1px) rotate(1.5deg)}75%{transform:translate(1.3px,-1px) rotate(-1deg)}}
+@keyframes portal-camera-shutter{0%,39%,47%,100%{opacity:0}41.5%{opacity:.82}44%{opacity:.21}}
+@keyframes portal-camera-flare{0%,39%,48%,100%{opacity:0}42%{opacity:.62}45%{opacity:.13}}
+@media(prefers-reduced-motion:reduce){.camera-people,.camera-shutter-light,.camera-lens-flare,.camera-lens-star{animation:none!important;opacity:0!important}}
+
 </style>
 </head>
 <body>
@@ -311,6 +332,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <img alt="Ilustração simbólica de duas crianças observando o mundo através de uma câmera, representando a missão de comunicar com propósito." class="hero-art" fetchpriority="high" src="assets/logo-pelas-nacoes.png"/>
 <img class="hero-flag-animated" src="assets/logo-pelas-nacoes.png" alt="" aria-hidden="true" draggable="false"/>
 <span class="hero-star-glow" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path class="ray-long" d="M50 2V21M50 79V98M2 50H21M79 50H98M16 16L29 29M71 71L84 84M84 16L71 29M29 71L16 84" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M50 17 56.5 43.5 83 50 56.5 56.5 50 83 43.5 56.5 17 50 43.5 43.5Z" fill="currentColor" opacity=".13"/><circle cx="50" cy="50" r="3.5" fill="white" opacity=".8"/></svg></span>
+<!-- A cena animada permanece sobre a tela da câmera, sem alterar a aquarela original. -->
+<svg class="hero-camera-motion" viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <defs><clipPath id="portal-camera-screen"><rect x="831" y="641" width="110" height="82" rx="4"/></clipPath></defs>
+  <g class="camera-people" clip-path="url(#portal-camera-screen)" opacity="0.65" fill="#b88e62">
+    <g class="camera-person-one"><ellipse cx="868" cy="674" rx="14" ry="16"/><path d="M842 725Q843 695 861 693Q882 691 892 725Z"/></g>
+    <g class="camera-person-two"><ellipse cx="906" cy="682" rx="13" ry="14"/><path d="M884 725Q888 702 907 701Q927 702 932 725Z"/></g>
+  </g>
+  <rect class="camera-shutter-light" x="829" y="640" width="114" height="84" rx="5" fill="#fff9e9"/>
+  <ellipse class="camera-lens-flare" cx="1039" cy="562" rx="30" ry="24" fill="#fff4d5"/>
+  <path class="camera-lens-star" d="M1039 518L1045 555L1082 562L1045 568L1039 605L1033 568L996 562L1033 555Z" fill="#fff9e9"/>
+</svg>
 </div>
 </div>
 <div class="hero-copy reveal">
