@@ -455,7 +455,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="map-directory-tabs" role="group" aria-label="Filtrar unidades"><button class="is-active" type="button" data-map-filter="all" aria-pressed="true">Todas</button><button type="button" data-map-filter="br" aria-pressed="false">Brasil</button><button type="button" data-map-filter="intl" aria-pressed="false">Exterior</button></div>
     <div class="map-directory-list" id="mission-map-list" aria-live="polite"></div>
     <div class="map-directory-selected" id="mission-map-detail" role="status" aria-live="polite"><span class="overline">Localidade selecionada</span><strong>Campo Bom · Matriz</strong><span>Rio Grande do Sul, Brasil</span></div>
-    <p class="map-directory-note">O contorno dos continentes segue a cartografia Natural Earth. Os pins são georreferenciados: Índia e Paraguai indicam referências nacionais; Riachão e São Joaquim dependem de confirmação da unidade.</p>
+    <p class="map-directory-note">O contorno dos continentes segue a cartografia Natural Earth. Os pins são georreferenciados: Índia e Paraguai indicam referências nacionais; Riachão depende de confirmação regional; o pin de São Joaquim representa provisoriamente Vitória da Conquista (BA), com indicação visual separada para evitar a sobreposição dos dois registros. A posição precisa do bairro está pendente.</p>
    </div>
   </div>
  </div>
@@ -540,7 +540,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     {id:'riachao',name:'Riachão',region:'Paraíba, Brasil · município a confirmar',lat:-6.54,lon:-35.66,zone:'br'},
     {id:'india',name:'Índia',region:'Ponto de referência nacional · cidade da unidade a confirmar',lat:22.5,lon:78.9,zone:'intl'},
     {id:'chimoio',name:'Chimoio · África',region:'Moçambique',lat:-19.12,lon:33.48,zone:'intl'},
-    {id:'sao-joaquim',name:'São Joaquim',region:'Santa Catarina, Brasil · unidade a confirmar',lat:-28.3,lon:-49.95,zone:'br'},
+    {id:'sao-joaquim',name:'São Joaquim · bairro',region:'Vitória da Conquista, Bahia, Brasil · posição exata do bairro a confirmar',lat:-14.864,lon:-40.844,zone:'br'},
     {id:'vitoria',name:'Vitória da Conquista',region:'Bahia, Brasil',lat:-14.864,lon:-40.844,zone:'br'},
     {id:'paraguai',name:'Paraguai',region:'Ponto de referência nacional · cidade da unidade a confirmar',lat:-23.45,lon:-58.44,zone:'intl'}
   ];
@@ -576,9 +576,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   // A malha cartográfica (Natural Earth 1:110m) e os pins usam a mesma projeção equiretangular.
   function make(tag,attrs){const n=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,String(v)));return n}
   units.forEach((u,i)=>{
-    const p=project(u.lat,u.lon),x=p.x,y=p.y;
+    const p=project(u.lat,u.lon),x=p.x+(u.id==='sao-joaquim'?-10:0),y=p.y+(u.id==='sao-joaquim'?-12:0);
     const g=make('g',{class:'map-pin',role:'button',tabindex:'0','aria-label':u.name+' — '+u.region,'data-id':u.id});
     const title=make('title');title.textContent=u.name+' · '+u.region;g.append(title);
+    if(u.id==='sao-joaquim')g.append(make('path',{class:'map-pin-connector',d:'M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+' L'+x.toFixed(1)+' '+y.toFixed(1)}));
     
     g.append(make('circle',{class:'map-pin-halo',cx:x,cy:y,r:8.5}));
     g.append(make('circle',{class:'map-pin-core',cx:x,cy:y,r:3.9}));
