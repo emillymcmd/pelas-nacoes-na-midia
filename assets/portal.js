@@ -33,7 +33,23 @@ function openTraining(target){
 }
 async function downloadFile(r,button){button.disabled=true;try{const {data,error}=await client.storage.from(BUCKET).download(r.file_path);if(error)throw error;const blobURL=URL.createObjectURL(data);const a=el('a');a.href=blobURL;a.download=r.file_path.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobURL),60000);}catch{alert('Documento indisponível ou acesso não autorizado.');}finally{button.disabled=false;}}
 function arrow(){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d','M7 17 17 7M9 7h8v8');svg.append(p);return svg;}
-function resourceAction(r){const box=el('div','admin-actions');const url=safeURL(r.url);
+async function openDirectorPresentation(button){
+ if(!isDirectory||!isAdmin()){alert('Acesso restrito à diretoria.');return;}
+ const pop=window.open('about:blank','_blank');
+ if(!pop){alert('Permita a abertura de uma nova aba para acessar a apresentação.');return;}
+ button.disabled=true;
+ try{
+  pop.document.title='Consultation 01 | Carregando';
+  pop.document.body.textContent='Preparando apresentação reservada…';
+  const {data,error}=await client.from('portal_director_documents').select('html').eq('id','consultation-01').single();
+  if(error||!data?.html)throw Error('Apresentação indisponível ou sem autorização.');
+  const blob=URL.createObjectURL(new Blob([data.html],{type:'text/html;charset=utf-8'}));
+  pop.location.replace(blob);
+  setTimeout(()=>URL.revokeObjectURL(blob),120000);
+ }catch(e){try{pop.document.body.textContent=e.message||'Não foi possível abrir o material.';}catch{}}
+ finally{button.disabled=false;}
+}
+function resourceAction(r){const box=el('div','admin-actions');if(r.module==='consultations'&&r.title.startsWith('Consultation 01')){const b=el('button','module-link','Ver apresentação');b.type='button';b.append(arrow());b.onclick=()=>openDirectorPresentation(b);box.append(b);return box;}const url=safeURL(r.url);
  if(url){const target=targetFor(r.url);
   if(target){const b=el('button','module-link','Acessar');b.type='button';b.append(arrow());b.onclick=()=>openTraining(target);box.append(b);}
   else{const a=el('a','module-link','Abrir');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.append(arrow());box.append(a);}
