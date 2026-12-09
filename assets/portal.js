@@ -55,7 +55,7 @@ function resourceAction(r){const box=el('div','admin-actions');if(r.module==='co
   else{const a=el('a','module-link','Abrir');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.append(arrow());box.append(a);}
  }
  if(r.file_path){const b=el('button','module-link','Baixar documento');b.type='button';b.onclick=()=>downloadFile(r,b);box.append(b);}return box;}
-function renderCollection(id,items,empty){const root=$(id);if(!root)return;root.replaceChildren();if(!items.length){root.append(el('p','portal-admin-note',empty));return;}for(const r of items){const row=el('div','module-item'),copy=el('div');copy.append(el('strong','',r.title));if(r.description)copy.append(el('span','',r.description));row.append(copy,resourceAction(r));root.append(row);}}
+function renderCollection(id,items,empty){const root=$(id);if(!root)return;root.replaceChildren();if(!items.length){root.append(el('p','portal-admin-note',empty));return;}for(const r of items){const row=el('div','module-item'),copy=el('div');copy.append(el('strong','',r.title));if(r.description)copy.append(el('span',r.module==='consultations'?'consultation-summary':'',r.description));row.append(copy,resourceAction(r));root.append(row);}}
 async function loadResources(){
  const seq=refreshSeq;const {data,error}=await client.from('portal_resources').select('*').order('position').order('created_at');if(error)throw error;if(seq!==refreshSeq)return;resources=data||[];
  for(const [id,mod] of [['intensive-list','intensive'],['session-list','sessions'],['material-list','material'],['consultation-list','consultations']])renderCollection(id,resources.filter(r=>r.module===mod&&r.published&&(isDirectory||r.audience==='member')),'Nenhum material publicado neste módulo.');
