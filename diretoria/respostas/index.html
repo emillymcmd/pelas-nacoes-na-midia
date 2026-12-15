@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Respostas | Pelas Nações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e7;--forest:#23392f;--olive:#6a6c55;--gold:#b39a69;--line:#d7cfbf;--muted:#6b7066}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#30392f;font:14px/1.7 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}button,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 7vw));margin:auto}.mast{border-bottom:1px solid var(--line);background:rgba(255,255,255,.2)}.mast-inner{min-height:83px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:28px 'Libre Caslon Display',Georgia,serif;color:var(--forest)}.brand small{display:block;font:700 9px 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--olive);margin-top:4px}
+.overline{font-size:10px;font-weight:700;letter-spacing:.23em;text-transform:uppercase;color:var(--olive)}
+.hero{padding:60px 0 34px}.hero h1{font:400 clamp(48px,7vw,85px)/1.04 'Libre Caslon Display',Georgia,serif;letter-spacing:-.035em;color:var(--forest);margin:15px 0}.hero p{color:var(--muted);margin:0;max-width:660px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(179,154,105,.7);border-radius:99px;background:transparent;color:var(--forest);padding:10px 17px;font:700 10px/1.2 'DM Sans',sans-serif;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.55)}.btn.fill{background:var(--olive);border-color:var(--olive);color:#fff}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;align-items:end;gap:12px;padding:23px;border:1px solid var(--line);background:rgba(255,255,255,.32)}
+.filters label{display:grid;gap:8px;color:var(--olive);font-size:11px;font-weight:700;letter-spacing:.07em}
+.filters select{width:100%;min-height:40px;padding:8px 10px;background:#faf8f2;border:1px solid var(--line);color:var(--forest);border-radius:4px;letter-spacing:0;font-size:12px}
+.status-line{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;color:var(--muted);font-size:12px}
+.response-group{margin:22px 0 36px;background:rgba(255,255,255,.34);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.group-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}.group-heading h2{font:400 clamp(29px,4vw,42px)/1.15 'Libre Caslon Display',Georgia,serif;color:var(--forest);margin:0}.count{font-size:11px;color:var(--olive)}
+.person-answer{border-bottom:1px solid var(--line)}.person-answer:last-child{border-bottom:0}.person-answer summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600}.person-answer summary::-webkit-details-marker{display:none}.person-answer summary:before{content:'+';font-size:20px;color:var(--gold);margin-right:6px}.person-answer[open] summary:before{content:'−'}.person-answer summary span{flex:1}.person-answer small{font-weight:400;color:var(--muted);white-space:nowrap}
+.answer-fields{padding:2px 0 20px 28px;display:grid;gap:14px}.answer-field{padding:10px 14px;border-left:1px solid var(--gold);background:rgba(255,255,255,.35)}.answer-field strong{font-size:11px;color:var(--forest)}.answer-field p{margin:5px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:20px;color:var(--muted)}footer{margin-top:65px;padding:26px 0;border-top:1px solid var(--line);font-size:11px;color:var(--olive)}
+@media(max-width:950px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}@media(max-width:600px){.filters{grid-template-columns:1fr}.filters label:first-child{grid-column:auto}.hero{padding-top:40px}.person-answer summary{align-items:flex-start;flex-wrap:wrap}.person-answer small{width:100%;padding-left:30px}.status-line{align-items:flex-start;flex-direction:column}.brand{font-size:24px}}
+</style></head><body>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="/">Criança Cidadã<small>Pelas Nações · Diretoria e Matriz</small></a><a href="/diretoria/" class="btn">Voltar à diretoria</a></div></header>
+<main class="wrap"><section class="hero"><span class="overline">Acervo institucional · Ambiente reservado</span><h1>Central de <em>Respostas.</em></h1><p>Consulte os registros das formações, sessões e apresentações, com identificação dos participantes e das unidades.</p></section>
+<div class="filters">
+<label>Formação<select id="source"><option value="">Todas as formações</option><option value="intensive">Corporate Intensive Mídias</option><option value="pn">Pelas Nações · Apresentações</option><option value="sessions">Sessions Corporate</option></select></label>
+<label>Apresentação ou atividade<select id="presentation"><option value="">Todas as apresentações e atividades</option></select></label>
+<label>Unidade<select id="unit"><option value="">Todas as unidades</option></select></label>
+<button class="btn" id="refresh" type="button">Atualizar</button><button class="btn fill" id="export" type="button">Exportar CSV</button>
+</div>
+<div class="status-line"><span id="total" aria-live="polite">Carregando registros…</span><span id="status" role="status"></span></div>
+<div id="results"></div></main><footer><div class="wrap">© 2026 Projeto Criança Cidadã · Posicionamento Viral Corporate</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js" defer></script><script src="/assets/answers-hub.js" defer></script>
+</body></html>
