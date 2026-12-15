@@ -120,6 +120,7 @@ function openRecordings(module,trigger){
  .module-item .module-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 11px;min-height:30px;border:1px solid rgba(179,154,105,.43);border-radius:99px;background:rgba(255,255,255,.19);font:600 9px/1.2 'DM Sans',sans-serif;letter-spacing:.105em;text-transform:uppercase;color:#23392f;white-space:nowrap;box-shadow:none;transition:background .2s,border-color .2s}
  .module-item .module-link:hover{background:rgba(255,255,255,.6);border-color:#b39a69}
  .module-item .module-link svg{width:12px;height:12px;flex:0 0 12px}
+ .module-item .pn-recordings-pending,.module-item .pn-recordings-pending:disabled{opacity:.65;cursor:default;border-style:dashed;white-space:normal;max-width:210px;text-align:center}
  @media(max-width:760px){.module-item .admin-actions{justify-content:flex-start}}
  `;
  document.head.append(style);
@@ -136,7 +137,10 @@ function resourceAction(r){
    else{const a=el('a','module-link','Apresentação');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.append(arrow());box.append(a);}
   }
  }
- if(RECORDINGS[r.module] && !/^Session Corporate 02\b/i.test(r.title) && (r.module!=='consultations'||(isDirectory&&isAdmin()))){
+ if(r.module==='sessions' && /^Session Corporate 02\b/i.test(r.title)){
+  const b=el('button','module-link pn-recordings-pending','Gravação ainda não disponível');
+  b.type='button';b.disabled=true;b.title='A gravação desta sessão ainda não foi disponibilizada.';box.append(b);
+ }else if(RECORDINGS[r.module] && (r.module!=='consultations'||(isDirectory&&isAdmin()))){
   const b=el('button','module-link','Gravações');b.type='button';b.append(arrow());b.onclick=()=>openRecordings(r.module,b);box.append(b);
  }
  if(r.file_path){const b=el('button','module-link','Baixar documento');b.type='button';b.onclick=()=>downloadFile(r,b);box.append(b);}
