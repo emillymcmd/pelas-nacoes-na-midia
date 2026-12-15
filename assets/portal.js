@@ -116,7 +116,11 @@ function openRecordings(module,trigger){
  .pn-recordings-option{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #d7cfbf;background:rgba(255,255,255,.55);border-radius:10px;padding:17px 18px;color:#23392f;font:600 13px/1.5 'DM Sans',sans-serif;text-decoration:none}
  .pn-recordings-option:hover,.pn-recordings-option:focus-visible{border-color:#b39a69;background:white}
  .pn-recordings-option svg{width:18px;height:18px;flex:0 0 18px}
- .module-item .admin-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+ .module-item .admin-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+ .module-item .module-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 11px;min-height:30px;border:1px solid rgba(179,154,105,.43);border-radius:99px;background:rgba(255,255,255,.19);font:600 9px/1.2 'DM Sans',sans-serif;letter-spacing:.105em;text-transform:uppercase;color:#23392f;white-space:nowrap;box-shadow:none;transition:background .2s,border-color .2s}
+ .module-item .module-link:hover{background:rgba(255,255,255,.6);border-color:#b39a69}
+ .module-item .module-link svg{width:12px;height:12px;flex:0 0 12px}
+ @media(max-width:760px){.module-item .admin-actions{justify-content:flex-start}}
  `;
  document.head.append(style);
 })();
@@ -132,7 +136,7 @@ function resourceAction(r){
    else{const a=el('a','module-link','Apresentação');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.append(arrow());box.append(a);}
   }
  }
- if(RECORDINGS[r.module]&&(r.module!=='consultations'||(isDirectory&&isAdmin()))){
+ if(RECORDINGS[r.module] && !/^Session Corporate 02\b/i.test(r.title) && (r.module!=='consultations'||(isDirectory&&isAdmin()))){
   const b=el('button','module-link','Gravações');b.type='button';b.append(arrow());b.onclick=()=>openRecordings(r.module,b);box.append(b);
  }
  if(r.file_path){const b=el('button','module-link','Baixar documento');b.type='button';b.onclick=()=>downloadFile(r,b);box.append(b);}
