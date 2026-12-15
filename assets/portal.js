@@ -49,12 +49,95 @@ async function openDirectorPresentation(button){
  }catch(e){try{pop.document.body.textContent=e.message||'Não foi possível abrir o material.';}catch{}}
  finally{button.disabled=false;}
 }
-function resourceAction(r){const box=el('div','admin-actions');if(r.module==='consultations'&&r.title.startsWith('Consultation 01')){const b=el('button','module-link','Ver apresentação');b.type='button';b.append(arrow());b.onclick=()=>openDirectorPresentation(b);box.append(b);return box;}const url=safeURL(r.url);
- if(url){const target=targetFor(r.url);
-  if(target){const b=el('button','module-link','Acessar');b.type='button';b.append(arrow());b.onclick=()=>openTraining(target);box.append(b);}
-  else{const a=el('a','module-link','Abrir');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.append(arrow());box.append(a);}
+// Gravações organizadas por frente. Links do Drive permanecem sob permissões próprias.
+const RECORDINGS={
+ intensive:[
+  {title:'Corporate Intensive Mídias · Parte 01',url:'https://drive.google.com/drive/folders/1uv4VUxWtKCNtgp52WXOqethLr3SHJ7S6'},
+  {title:'Corporate Intensive Mídias · Parte 02',url:'https://drive.google.com/drive/folders/1nUTtr94284gTiGujxs3Vs9FX30BoCKfN'}
+ ],
+ sessions:[
+  {title:'Gravação · Pelas Nações / Session Corporate',url:'https://drive.google.com/drive/folders/1iFoDmo3IS9cMPFNm5E_XgbzDni1SAdjq'}
+ ],
+ consultations:[
+  {title:'Gravação reservada · Diretoria',url:'https://drive.google.com/drive/folders/17xv81mCUmjOVq3JO4Qnzpudlg3zRG4C3'}
+ ]
+};
+let recordingsModal=null,returnFocus=null;
+function closeRecordings(){
+ if(!recordingsModal)return;
+ recordingsModal.remove();recordingsModal=null;
+ document.removeEventListener('keydown',recordingsKeydown);
+ if(returnFocus?.isConnected)returnFocus.focus();
+ returnFocus=null;
+}
+function recordingsKeydown(e){
+ if(e.key==='Escape'){closeRecordings();return;}
+ if(e.key!=='Tab'||!recordingsModal)return;
+ const controls=[...recordingsModal.querySelectorAll('a[href],button')];
+ if(!controls.length)return;
+ if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls.at(-1).focus();}
+ else if(!e.shiftKey&&document.activeElement===controls.at(-1)){e.preventDefault();controls[0].focus();}
+}
+function openRecordings(module,trigger){
+ if(module==='consultations'&&(!isDirectory||!isAdmin()))return;
+ const entries=RECORDINGS[module];if(!entries?.length)return;
+ closeRecordings();returnFocus=trigger;
+ const overlay=el('div','pn-recordings-overlay');
+ overlay.setAttribute('role','presentation');
+ const dialog=el('section','pn-recordings-dialog');
+ dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','pn-recordings-title');
+ const top=el('div','pn-recordings-top');
+ const heading=el('h2','','Qual gravação deseja assistir?');heading.id='pn-recordings-title';
+ const close=el('button','pn-recordings-close','Fechar');close.type='button';close.setAttribute('aria-label','Fechar janela de gravações');close.onclick=closeRecordings;
+ top.append(heading,close);
+ const description=el('p','pn-recordings-description','Selecione a gravação para abrir a pasta correspondente no Google Drive.');
+ const options=el('div','pn-recordings-options');
+ for(const entry of entries){
+  const link=el('a','pn-recordings-option',entry.title);
+  link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';
+  link.append(arrow());link.onclick=closeRecordings;options.append(link);
  }
- if(r.file_path){const b=el('button','module-link','Baixar documento');b.type='button';b.onclick=()=>downloadFile(r,b);box.append(b);}return box;}
+ dialog.append(top,description,options);overlay.append(dialog);
+ overlay.onclick=e=>{if(e.target===overlay)closeRecordings();};
+ document.body.append(overlay);recordingsModal=overlay;document.addEventListener('keydown',recordingsKeydown);
+ close.focus();
+}
+(function installRecordingsStyle(){
+ if(document.getElementById('pn-recordings-style'))return;
+ const style=el('style');style.id='pn-recordings-style';
+ style.textContent=`
+ .pn-recordings-overlay{position:fixed;inset:0;z-index:9999;background:rgba(25,37,29,.58);display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+ .pn-recordings-dialog{width:min(520px,100%);max-height:min(85vh,720px);overflow:auto;background:#f6f1e7;color:#23392f;border:1px solid #d7cfbf;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.2);padding:clamp(22px,4vw,34px)}
+ .pn-recordings-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+ .pn-recordings-top h2{font:400 clamp(29px,5vw,41px)/1.1 'Libre Caslon Display',Georgia,serif;letter-spacing:-.03em;margin:0}
+ .pn-recordings-close{border:1px solid #d7cfbf;background:transparent;border-radius:999px;padding:8px 12px;color:#23392f;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+ .pn-recordings-description{font-size:13px;line-height:1.7;color:#6b7066;margin:15px 0 23px}
+ .pn-recordings-options{display:grid;gap:10px}
+ .pn-recordings-option{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #d7cfbf;background:rgba(255,255,255,.55);border-radius:10px;padding:17px 18px;color:#23392f;font:600 13px/1.5 'DM Sans',sans-serif;text-decoration:none}
+ .pn-recordings-option:hover,.pn-recordings-option:focus-visible{border-color:#b39a69;background:white}
+ .pn-recordings-option svg{width:18px;height:18px;flex:0 0 18px}
+ .module-item .admin-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+ `;
+ document.head.append(style);
+})();
+function resourceAction(r){
+ const box=el('div','admin-actions');
+ if(r.module==='consultations'&&r.title.startsWith('Consultation 01')){
+  const b=el('button','module-link','Apresentação');b.type='button';b.append(arrow());b.onclick=()=>openDirectorPresentation(b);box.append(b);
+ }else{
+  const url=safeURL(r.url);
+  if(url){
+   const target=targetFor(r.url);
+   if(target){const b=el('button','module-link','Apresentação');b.type='button';b.append(arrow());b.onclick=()=>openTraining(target);box.append(b);}
+   else{const a=el('a','module-link','Apresentação');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.append(arrow());box.append(a);}
+  }
+ }
+ if(RECORDINGS[r.module]&&(r.module!=='consultations'||(isDirectory&&isAdmin()))){
+  const b=el('button','module-link','Gravações');b.type='button';b.append(arrow());b.onclick=()=>openRecordings(r.module,b);box.append(b);
+ }
+ if(r.file_path){const b=el('button','module-link','Baixar documento');b.type='button';b.onclick=()=>downloadFile(r,b);box.append(b);}
+ return box;
+}
 function renderCollection(id,items,empty){const root=$(id);if(!root)return;root.replaceChildren();if(!items.length){root.append(el('p','portal-admin-note',empty));return;}for(const r of items){const row=el('div','module-item'),copy=el('div');copy.append(el('strong','',r.title));if(r.description)copy.append(el('span',r.module==='consultations'?'consultation-summary':'',r.description));row.append(copy,resourceAction(r));root.append(row);}}
 async function loadResources(){
  const seq=refreshSeq;const {data,error}=await client.from('portal_resources').select('*').order('position').order('created_at');if(error)throw error;if(seq!==refreshSeq)return;resources=data||[];
